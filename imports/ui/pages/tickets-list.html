@@ -1,0 +1,75 @@
+<template name="ticketsList">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Board</h2>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newTicketModal">
+      + New Ticket
+    </button>
+  </div>
+
+  <div class="kanban-board">
+    {{#each col in columns}}
+      <div class="kanban-column" data-status="{{col.status}}">
+        <div class="kanban-header bg-{{col.color}}">
+          {{col.label}} <span class="badge bg-light text-dark ms-1">{{col.count}}</span>
+        </div>
+        <div class="kanban-cards"
+             data-status="{{col.status}}">
+          {{#each ticket in col.tickets}}
+            <div class="kanban-card card mb-2"
+                 draggable="true"
+                 data-ticket-id="{{ticket._id}}">
+              <div class="card-body p-2">
+                <div class="d-flex justify-content-between align-items-start mb-1">
+                  <a href="/ticket/{{ticket._id}}" class="fw-bold small text-decoration-none">{{ticket.title}}</a>
+                  <span class="badge bg-{{priorityColor ticket.priority}}">{{ticket.priority}}</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                  <small class="text-muted">{{formatDate ticket.createdAt}}</small>
+                  {{#if ticket.assignedTo}}
+                    <small class="text-muted">{{userName ticket.assignedTo}}</small>
+                  {{/if}}
+                </div>
+              </div>
+            </div>
+          {{/each}}
+        </div>
+      </div>
+    {{/each}}
+  </div>
+
+  <!-- New Ticket Modal -->
+  <div class="modal fade" id="newTicketModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form class="new-ticket-form">
+          <div class="modal-header">
+            <h5 class="modal-title">New Ticket</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label">Title</label>
+              <input type="text" name="title" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+              <textarea name="description" class="form-control" rows="4" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Priority</label>
+              <select name="priority" class="form-select">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Create Ticket</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</template>

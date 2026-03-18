@@ -1,0 +1,46 @@
+<mjml>
+  <mj-head>
+    <mj-preview>A ticket has been assigned to you</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="Arial, sans-serif" color="#333" />
+      <mj-text font-size="14px" line-height="1.6" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#f4f4f4">
+    <mj-section background-color="#ffc107" padding="20px">
+      <mj-column>
+        <mj-text color="#333" font-size="20px" font-weight="bold" align="center">
+          Helpdesk
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#ffffff" padding="30px 20px">
+      <mj-column>
+        <mj-text font-size="18px" font-weight="bold" padding-bottom="10px">
+          Ticket Assigned
+        </mj-text>
+        <mj-text>
+          Hello {{agentName}},
+        </mj-text>
+        <mj-text>
+          A support ticket has been assigned to you and requires your attention.
+        </mj-text>
+        <mj-divider border-color="#e0e0e0" padding="15px 0" />
+        <mj-text font-weight="bold">Subject:</mj-text>
+        <mj-text>{{ticketTitle}}</mj-text>
+        <mj-button background-color="#ffc107" color="#333" href="{{appUrl}}ticket/{{ticketId}}" padding-top="20px">
+          View Ticket
+        </mj-button>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="10px">
+      <mj-column>
+        <mj-text font-size="11px" color="#999" align="center">
+          This is an automated notification from Meteor Helpdesk.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

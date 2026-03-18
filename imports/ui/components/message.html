@@ -1,0 +1,11 @@
+<template name="messageItem">
+  <div class="card mb-2 {{#if isOwn}}message-own{{else}}message-other{{/if}}">
+    <div class="card-body py-2 px-3">
+      <div class="d-flex justify-content-between">
+        <small class="fw-bold">{{senderName}}</small>
+        <small class="text-muted">{{formatTime createdAt}}</small>
+      </div>
+      <p class="mb-0 mt-1">{{text}}</p>
+    </div>
+  </div>
+</template>

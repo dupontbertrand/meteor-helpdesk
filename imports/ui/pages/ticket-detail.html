@@ -1,0 +1,76 @@
+<template name="ticketDetail">
+  {{#if ticket}}
+    <a href="/tickets" class="text-decoration-none mb-3 d-inline-block">&larr; Back to tickets</a>
+
+    <div class="card mb-3">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">{{ticket.title}}</h4>
+        <div>
+          <span class="badge bg-{{statusColor ticket.status}}">{{ticket.status}}</span>
+          <span class="badge bg-{{priorityColor ticket.priority}}">{{ticket.priority}}</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <small class="text-muted">Created by</small>
+            <div>{{userName ticket.createdBy}}</div>
+          </div>
+          <div class="col-md-4">
+            <small class="text-muted">Assigned to</small>
+            <div>{{#if ticket.assignedTo}}{{userName ticket.assignedTo}}{{else}}Unassigned{{/if}}</div>
+          </div>
+          <div class="col-md-4">
+            <small class="text-muted">Created</small>
+            <div>{{formatDate ticket.createdAt}}</div>
+          </div>
+        </div>
+
+        <p>{{ticket.description}}</p>
+
+        <!-- Actions -->
+        <div class="d-flex gap-2">
+          {{#if isInRole "tickets.assign"}}
+            <div class="d-flex align-items-center gap-2">
+              <select class="form-select form-select-sm select-agent" style="width: auto;">
+                <option value="">Assign to...</option>
+                {{#each agent in agents}}
+                  <option value="{{agent._id}}">{{agentEmail agent}}</option>
+                {{/each}}
+              </select>
+              <button class="btn btn-sm btn-warning btn-assign">Assign</button>
+            </div>
+          {{/if}}
+          {{#if isInRole "tickets.resolve"}}
+            {{#if canResolve ticket.status}}
+              <button class="btn btn-sm btn-success btn-resolve">Resolve</button>
+            {{/if}}
+          {{/if}}
+          {{#if canClose ticket}}
+            <button class="btn btn-sm btn-secondary btn-close-ticket">Close</button>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+
+    <!-- Messages -->
+    <h5>Messages ({{ticket.messages.length}})</h5>
+    <div class="mb-3">
+      {{#each msg in ticket.messages}}
+        {{> messageItem msg}}
+      {{/each}}
+    </div>
+
+    <!-- Add message -->
+    {{#if canMessage ticket}}
+      <form class="add-message-form">
+        <div class="input-group">
+          <input type="text" name="text" class="form-control" placeholder="Type a message..." required>
+          <button type="submit" class="btn btn-primary">Send</button>
+        </div>
+      </form>
+    {{/if}}
+  {{else}}
+    <div class="text-center py-5 text-muted">Loading ticket...</div>
+  {{/if}}
+</template>

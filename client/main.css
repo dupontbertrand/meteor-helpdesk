@@ -1,0 +1,87 @@
+/* Kanban board */
+.kanban-board {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 16px;
+  padding-right: 1px;
+  min-height: 70vh;
+}
+
+.kanban-column {
+  flex: 1;
+  min-width: 240px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.kanban-header {
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #fff;
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kanban-cards {
+  flex: 1;
+  padding: 8px;
+  min-height: 100px;
+  transition: background-color 0.15s;
+}
+
+.kanban-cards.drag-over {
+  background-color: #e2e6ea;
+  border-radius: 0 0 8px 8px;
+}
+
+.kanban-card {
+  cursor: grab;
+  transition: box-shadow 0.15s, opacity 0.15s;
+  border-left: 3px solid transparent;
+  position: relative;
+  padding-left: 18px !important;
+}
+
+.kanban-card::before {
+  content: '\2807\2807';
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ccc;
+  font-size: 12px;
+  letter-spacing: -3px;
+}
+
+.kanban-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.kanban-card.dragging {
+  opacity: 0.4;
+  cursor: grabbing;
+}
+
+.kanban-card a {
+  color: #333;
+}
+
+.kanban-card a:hover {
+  color: #0d6efd;
+}
+
+/* Messages */
+.message-own { background-color: #e3f2fd; }
+.message-other { background-color: #f8f9fa; }
+
+/* Charts */
+.chart-container { position: relative; height: 300px; }
+
+/* Navbar */
+.navbar-brand img { height: 28px; margin-right: 8px; }

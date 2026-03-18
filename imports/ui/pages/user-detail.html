@@ -1,0 +1,77 @@
+<template name="userDetail">
+  {{#if isInRole "users.manage"}}
+    <a href="/users" class="text-decoration-none mb-3 d-inline-block">&larr; Back to users</a>
+
+    {{#if user}}
+      <h2 class="mb-4">{{userEmail user}}</h2>
+
+      <div class="row">
+        <!-- Role -->
+        <div class="col-md-6 mb-4">
+          <div class="card">
+            <div class="card-header">Role</div>
+            <div class="card-body">
+              <p>Current role: <span class="badge bg-{{roleColor (currentRole user)}} fs-6">{{currentRole user}}</span></p>
+              <div class="btn-group">
+                {{#each role in roles}}
+                  <button class="btn btn-{{#if role.active}}{{role.color}}{{else}}outline-{{role.color}}{{/if}} btn-set-role"
+                          data-role="{{role.name}}" disabled="{{role.active}}">
+                    {{role.label}}
+                  </button>
+                {{/each}}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reset Password -->
+        <div class="col-md-6 mb-4">
+          <div class="card">
+            <div class="card-header">Password</div>
+            <div class="card-body">
+              <p class="small text-muted">Send a password reset email to this user.</p>
+              <button class="btn btn-warning btn-send-reset">Send Reset Password Email</button>
+              <p class="form-result mt-2 small">{{formResult}}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <!-- Info -->
+        <div class="col-md-6 mb-4">
+          <div class="card">
+            <div class="card-header">Account Info</div>
+            <div class="card-body">
+              <table class="table table-sm mb-0">
+                <tr><td class="text-muted">Email</td><td>{{userEmail user}}</td></tr>
+                <tr><td class="text-muted">Verified</td><td>{{#if emailVerified user}}Yes{{else}}No{{/if}}</td></tr>
+                <tr><td class="text-muted">Created</td><td>{{formatDate user.createdAt}}</td></tr>
+                <tr><td class="text-muted">User ID</td><td><code>{{user._id}}</code></td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="col-md-6 mb-4">
+          <div class="card border-danger">
+            <div class="card-header text-danger">Danger Zone</div>
+            <div class="card-body">
+              {{#unless isSelf user._id}}
+                <p class="small text-muted">Permanently delete this user and all their data.</p>
+                <button class="btn btn-danger btn-delete-user">Delete User</button>
+              {{else}}
+                <p class="text-muted small">You cannot delete your own account.</p>
+              {{/unless}}
+            </div>
+          </div>
+        </div>
+      </div>
+    {{else}}
+      <div class="text-center py-5 text-muted">Loading user...</div>
+    {{/if}}
+  {{else}}
+    <div class="alert alert-danger">Access denied. Admin role required.</div>
+  {{/if}}
+</template>

@@ -1,0 +1,36 @@
+<template name="usersPage">
+  {{#if isInRole "users.manage"}}
+    <h2 class="mb-4">User Management</h2>
+    <div class="card">
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each user in allUsers}}
+              <tr class="align-middle">
+                <td>{{userEmail user}}</td>
+                <td><span class="badge bg-{{roleColor (currentRole user)}}">{{currentRole user}}</span></td>
+                <td><small class="text-muted">{{formatDate user.createdAt}}</small></td>
+                <td>
+                  <a href="/user/{{user._id}}" class="btn btn-sm btn-outline-primary me-1">Edit</a>
+                  {{#unless isSelf user._id}}
+                    <button class="btn btn-sm btn-outline-danger btn-delete-user" data-user-id="{{user._id}}">Delete</button>
+                  {{/unless}}
+                </td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {{else}}
+    <div class="alert alert-danger">Access denied. Admin role required.</div>
+  {{/if}}
+</template>

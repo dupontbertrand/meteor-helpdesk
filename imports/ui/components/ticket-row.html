@@ -1,0 +1,11 @@
+<template name="ticketRow">
+  <tr class="ticket-row" data-id="{{_id}}">
+    <td>
+      <a href="/ticket/{{_id}}">{{title}}</a>
+    </td>
+    <td><span class="badge bg-{{statusColor}}">{{status}}</span></td>
+    <td><span class="badge bg-{{priorityColor}}">{{priority}}</span></td>
+    <td>{{assignedName}}</td>
+    <td>{{formatDate createdAt}}</td>
+  </tr>
+</template>

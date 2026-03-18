@@ -1,0 +1,26 @@
+# Meteor packages used by this project
+meteor-base@1.5.2
+mongo@2.2.0
+blaze-html-templates
+reactive-var@1.0.13
+tracker@1.3.4
+standard-minifier-css@1.10.0
+standard-minifier-js@3.2.0
+es5-shim@4.8.1
+ecmascript@0.17.0
+shell-server@0.7.0
+hot-module-replacement@0.5.4
+blaze-hot
+rspack
+
+# Auth & Roles
+accounts-password@3.2.2
+roles@1.0.1
+
+# Email
+email@3.1.2
+dupontbertrand:mail-preview
+
+# Routing
+ostrio:flow-router-extra
+harry97:blaze-layout

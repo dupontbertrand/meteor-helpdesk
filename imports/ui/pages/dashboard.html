@@ -1,0 +1,58 @@
+<template name="dashboard">
+  {{#if isInRole "dashboard.view"}}
+    <h2 class="mb-4">Dashboard</h2>
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <div class="card-header">Tickets by Status</div>
+          <div class="card-body">
+            <div class="chart-container">
+              <canvas id="statusChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <div class="card-header">Tickets per Day (last 7 days)</div>
+          <div class="card-body">
+            <div class="chart-container">
+              <canvas id="dailyChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card">
+          <div class="card-header">Avg Resolution Time (hours)</div>
+          <div class="card-body">
+            <div class="chart-container">
+              <canvas id="resolutionChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header d-flex justify-content-between">
+            <span>Summary</span>
+            <span class="badge bg-primary">{{totalTickets}} tickets</span>
+          </div>
+          <div class="card-body">
+            <div class="row text-center">
+              <div class="col"><h4 class="text-primary">{{countByStatus "open"}}</h4><small>Open</small></div>
+              <div class="col"><h4 class="text-warning">{{countByStatus "in-progress"}}</h4><small>In Progress</small></div>
+              <div class="col"><h4 class="text-success">{{countByStatus "resolved"}}</h4><small>Resolved</small></div>
+              <div class="col"><h4 class="text-secondary">{{countByStatus "closed"}}</h4><small>Closed</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  {{else}}
+    <div class="alert alert-danger">Access denied. Admin role required.</div>
+  {{/if}}
+</template>

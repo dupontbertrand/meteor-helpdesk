@@ -1,0 +1,40 @@
+<template name="login">
+  <div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+      <div class="card">
+        <div class="card-header">
+          <ul class="nav nav-tabs card-header-tabs">
+            <li class="nav-item">
+              <a class="nav-link {{#if isLoginMode}}active{{/if}}" href="#" data-mode="login">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link {{#unless isLoginMode}}active{{/unless}}" href="#" data-mode="register">Register</a>
+            </li>
+          </ul>
+        </div>
+        <div class="card-body">
+          {{#if error}}
+            <div class="alert alert-danger">{{error}}</div>
+          {{/if}}
+          <form class="auth-form">
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" name="email" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input type="password" name="password" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">
+              {{#if isLoginMode}}Login{{else}}Register{{/if}}
+            </button>
+          </form>
+          <hr>
+          <p class="text-muted small mb-0">
+            Test accounts: admin@test.com, agent@test.com, user@test.com (password: password)
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
